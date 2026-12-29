@@ -14,21 +14,10 @@ function ScrollToTopAndAnimate() {
   }, [pathname]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
     document.querySelectorAll('.scroll-animate').forEach(el => {
-      observer.observe(el);
+      el.classList.add('is-visible');
     });
-
-    return () => observer.disconnect();
-  }, [pathname]); // Re-run when path changes
+  }, [pathname]); // Show all content immediately without waiting for scroll
 
   return null;
 }
