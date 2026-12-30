@@ -1,135 +1,90 @@
 import { useState, useEffect } from 'react';
 
-const allImages = [
-  "IMG-20260925-WA0104.jpg",
-  "IMG-20260925-WA0092.jpg",
-  "IMG-20260925-WA0093.jpg",
-  "IMG-20260925-WA0224.jpg",
-  "IMG-20260925-WA0227.jpg",
-  "IMG-20260925-WA0247.jpg",
-  "IMG-20260925-WA0253.jpg",
-  "IMG-20260925-WA0238.jpg",
-  "IMG-20260925-WA0221.jpg",
-  "IMG-20260925-WA0220.jpg",
-  "IMG-20260925-WA0095.jpg",
-  "IMG-20260925-WA0096.jpg",
-  "IMG-20260925-WA0015.jpg",
-  "IMG-20260925-WA0065.jpg",
-  "IMG-20260925-WA0068.jpg",
-  "IMG-20260925-WA0071.jpg",
-  "IMG-20260925-WA0097.jpg",
-  "IMG-20260925-WA0109.jpg",
-  "IMG-20260925-WA0110.jpg",
-  "IMG-20260925-WA0116.jpg",
-  "IMG-20260925-WA0118.jpg",
-  "IMG-20260925-WA0119.jpg",
-  "IMG-20260925-WA0120.jpg",
-  "IMG-20260925-WA0121.jpg",
-  "IMG-20260925-WA0122.jpg",
-  "IMG-20260925-WA0123.jpg",
-  "IMG-20260925-WA0124.jpg",
-  "IMG-20260925-WA0125.jpg",
-  "IMG-20260925-WA0126.jpg",
-  "IMG-20260925-WA0127.jpg",
-  "IMG-20260925-WA0128.jpg",
-  "IMG-20260925-WA0131.jpg",
-  "IMG-20260925-WA0132.jpg",
-  "IMG-20260925-WA0133.jpg",
-  "IMG-20260925-WA0134.jpg",
-  "IMG-20260925-WA0136.jpg",
-  "IMG-20260925-WA0138.jpg",
-  "IMG-20260925-WA0141.jpg",
-  "IMG-20260925-WA0142.jpg",
-  "IMG-20260925-WA0144.jpg",
-  "IMG-20260925-WA0145.jpg",
-  "IMG-20260925-WA0147.jpg",
-  "IMG-20260925-WA0153.jpg",
-  "IMG-20260925-WA0155.jpg",
-  "IMG-20260925-WA0156.jpg",
-  "IMG-20260925-WA0159.jpg",
-  "IMG-20260925-WA0161.jpg",
-  "IMG-20260925-WA0162.jpg",
-  "IMG-20260925-WA0163.jpg",
-  "IMG-20260925-WA0164.jpg",
-  "IMG-20260925-WA0165.jpg",
-  "IMG-20260925-WA0166.jpg",
-  "IMG-20260925-WA0168.jpg",
-  "IMG-20260925-WA0169.jpg",
-  "IMG-20260925-WA0170.jpg",
-  "IMG-20260925-WA0171.jpg",
-  "IMG-20260925-WA0172.jpg",
-  "IMG-20260925-WA0173.jpg",
-  "IMG-20260925-WA0174.jpg",
-  "IMG-20260925-WA0175.jpg",
-  "IMG-20260925-WA0176.jpg",
-  "IMG-20260925-WA0177.jpg",
-  "IMG-20260925-WA0178.jpg",
-  "IMG-20260925-WA0179.jpg",
-  "IMG-20260925-WA0180.jpg",
-  "IMG-20260925-WA0183.jpg",
-  "IMG-20260925-WA0184.jpg",
-  "IMG-20260925-WA0185.jpg",
-  "IMG-20260925-WA0186.jpg",
-  "IMG-20260925-WA0189.jpg",
-  "IMG-20260925-WA0190.jpg",
-  "IMG-20260925-WA0192.jpg",
-  "IMG-20260925-WA0193.jpg",
-  "IMG-20260925-WA0194.jpg",
-  "IMG-20260925-WA0195.jpg",
-  "IMG-20260925-WA0211.jpg",
-  "IMG-20260925-WA0231.jpg",
-  "IMG-20260925-WA0242.jpg",
-  "IMG-20260925-WA0244.jpg",
-  "IMG-20260925-WA0250.jpg",
-  "IMG-20260925-WA0251.jpg",
-  "IMG-20260925-WA0254.jpg",
-  "IMG-20260925-WA0256.jpg",
-  "IMG-20260925-WA0259.jpg",
-  "IMG-20260925-WA0260.jpg",
-  "IMG-20260925-WA0262.jpg",
-  "IMG-20260925-WA0263.jpg",
-  "IMG-20260925-WA0265.jpg",
-  "IMG-20260925-WA0266.jpg",
-  "IMG-20260925-WA0268.jpg",
-  "IMG-20260925-WA0269.jpg",
-  "IMG-20260925-WA0271.jpg",
-  "IMG-20260925-WA0272.jpg",
-  "IMG-20260925-WA0274.jpg",
-  "IMG-20260925-WA0275.jpg",
-  "IMG-20260925-WA0276.jpg",
-  "IMG-20260925-WA0278.jpg",
-  "IMG-20260925-WA0279.jpg",
-  "IMG-20260925-WA0280.jpg",
-  "IMG-20260925-WA0282.jpg",
-  "IMG-20260925-WA0284.jpg",
-  "IMG-20260925-WA0286.jpg",
-  "IMG-20260925-WA0287.jpg",
-  "IMG-20260925-WA0289.jpg",
-  "IMG-20260925-WA0290.jpg",
-  "IMG-20260925-WA0291.jpg",
-  "IMG-20260925-WA0292.jpg",
-  "IMG-20260926-WA0000.jpg",
-  "IMG-20260926-WA0001.jpg",
-  "IMG-20260926-WA0002.jpg",
-  "IMG-20260926-WA0004.jpg",
-  "IMG-20260926-WA0005.jpg",
-  "IMG-20260926-WA0010.jpg",
-  "IMG-20260926-WA0012.jpg",
-  "IMG-20260926-WA0014.jpg"
+const galleryItems = [
+  {
+    src: 'IMG-20260925-WA0104.jpg',
+    category: 'Pompes & Réseaux',
+    title: 'Station de Pompage Incendie',
+    description: 'Installation complète de groupes de pompage, vannes d’arrêt et collecteurs acier.'
+  },
+  {
+    src: 'IMG-20260925-WA0220.jpg',
+    category: 'CVC & Technique',
+    title: 'Local Technique & Armoires',
+    description: 'Intégration d’armoires de régulation, réseaux hydrauliques et détection incendie.'
+  },
+  {
+    src: 'IMG-20260925-WA0092.jpg',
+    category: 'Pompes & Réseaux',
+    title: 'Réseau Sprinkler & Colonnes',
+    description: 'Pose et raccordement de tuyauterie industrielle certifiée pour protection incendie.'
+  },
+  {
+    src: 'IMG-20260925-WA0093.jpg',
+    category: 'Sécurité Incendie',
+    title: 'Poste de Contrôle & Vanne',
+    description: 'Montage de vannes de barrage et manomètres de contrôle sur réseau incendie.'
+  },
+  {
+    src: 'IMG-20260925-WA0224.jpg',
+    category: 'CVC & Technique',
+    title: 'Traitement d’Air Industriel',
+    description: 'Mise en place d’unités de ventilation et gaines de désenfumage.'
+  },
+  {
+    src: 'IMG-20260925-WA0227.jpg',
+    category: 'Sécurité Incendie',
+    title: 'Protection & Équipements',
+    description: 'Déploiement de systèmes de sécurité conformes aux normes en vigueur.'
+  },
+  {
+    src: 'IMG-20260925-WA0247.jpg',
+    category: 'Pompes & Réseaux',
+    title: 'Collecteur Haute Pression',
+    description: 'Assemblage de brides, clapets anti-retour et raccordements hydrauliques.'
+  },
+  {
+    src: 'IMG-20260925-WA0253.jpg',
+    category: 'CVC & Technique',
+    title: 'Centrale de Régulation',
+    description: 'Câblage électrique et automatisation des équipements techniques.'
+  },
+  {
+    src: 'IMG-20260925-WA0238.jpg',
+    category: 'Sécurité Incendie',
+    title: 'Système de Désenfumage',
+    description: 'Installation de conduits et volets de désenfumage pour bâtiments tertiaires.'
+  },
+  {
+    src: 'IMG-20260925-WA0221.jpg',
+    category: 'CVC & Technique',
+    title: 'Salle des Machines',
+    description: 'Aménagement complet de local technique avec isolation et repérage.'
+  },
+  {
+    src: 'IMG-20260925-WA0095.jpg',
+    category: 'Pompes & Réseaux',
+    title: 'Réserve d’Eau & Pomperie',
+    description: 'Raccordement de bâche à eau incendie et groupe motopompe.'
+  },
+  {
+    src: 'IMG-20260925-WA0096.jpg',
+    category: 'Sécurité Incendie',
+    title: 'Contrôle & Mise en Service',
+    description: 'Tests de pression, vérification d’étanchéité et validation chantier.'
+  }
 ];
 
-const ITEMS_PER_PAGE = 12;
+const categories = ['Tous', 'Pompes & Réseaux', 'Sécurité Incendie', 'CVC & Technique'];
 
 function Gallery() {
-  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+  const [selectedCategory, setSelectedCategory] = useState('Tous');
   const [activeImageIndex, setActiveImageIndex] = useState(null);
 
-  const displayedImages = allImages.slice(0, visibleCount);
-  const hasMore = visibleCount < allImages.length;
-
-  const handleLoadMore = () => {
-    setVisibleCount(prev => Math.min(prev + ITEMS_PER_PAGE, allImages.length));
-  };
+  const filteredItems =
+    selectedCategory === 'Tous'
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === selectedCategory);
 
   const openLightbox = (index) => {
     setActiveImageIndex(index);
@@ -142,77 +97,96 @@ function Gallery() {
   const showNext = (e) => {
     e.stopPropagation();
     if (activeImageIndex !== null) {
-      setActiveImageIndex((activeImageIndex + 1) % allImages.length);
+      setActiveImageIndex((activeImageIndex + 1) % filteredItems.length);
     }
   };
 
   const showPrev = (e) => {
     e.stopPropagation();
     if (activeImageIndex !== null) {
-      setActiveImageIndex((activeImageIndex - 1 + allImages.length) % allImages.length);
+      setActiveImageIndex((activeImageIndex - 1 + filteredItems.length) % filteredItems.length);
     }
   };
 
-  // Keyboard navigation for lightbox
   useEffect(() => {
     if (activeImageIndex === null) return;
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') setActiveImageIndex(prev => (prev + 1) % allImages.length);
-      if (e.key === 'ArrowLeft') setActiveImageIndex(prev => (prev - 1 + allImages.length) % allImages.length);
+      if (e.key === 'ArrowRight') setActiveImageIndex((prev) => (prev + 1) % filteredItems.length);
+      if (e.key === 'ArrowLeft') setActiveImageIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeImageIndex]);
+  }, [activeImageIndex, filteredItems.length]);
 
   return (
     <section id="galerie" className="section-padding gallery-section">
       <div className="container">
-        <div className="section-title center scroll-animate">
+        <div className="section-title center">
           <span className="subtitle">Immersion Chantiers</span>
           <h2>Notre <span>Galerie</span> Réalisations</h2>
           <p style={{ maxWidth: '650px', margin: '0.8rem auto 0', color: 'var(--text-muted)' }}>
-            Découvrez un aperçu visuel direct de nos interventions sur le terrain : tuyauteries industrielles, locaux techniques, unités de traitement d'air et réseaux d'extinction.
+            Découvrez une sélection organisée de nos interventions sur le terrain, avec le détail de chaque installation technique.
           </p>
         </div>
 
-        <div className="gallery-grid">
-          {displayedImages.map((img, index) => (
-            <div
-              key={img}
-              className="gallery-item scroll-animate"
-              onClick={() => openLightbox(index)}
+        {/* Category Filter Tabs */}
+        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '2.5rem' }}>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => {
+                setSelectedCategory(cat);
+                setActiveImageIndex(null);
+              }}
+              className={`btn ${selectedCategory === cat ? 'btn-primary' : 'btn-outline'}`}
+              style={{ padding: '0.55rem 1.25rem', fontSize: '0.9rem' }}
             >
-              <img
-                src={`/${img}`}
-                alt={`Réalisation chantier AJPRO ${index + 1}`}
-                loading="lazy"
-              />
-              <div className="gallery-overlay">
-                <span className="gallery-zoom-icon">🔍</span>
-                <span className="gallery-view-text">Agrandir la photo</span>
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="gallery-grid">
+          {filteredItems.map((item, index) => (
+            <div
+              key={item.src}
+              className="gallery-item"
+              onClick={() => openLightbox(index)}
+              style={{ display: 'flex', flexDirection: 'column', background: '#fff', borderRadius: '12px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}
+            >
+              <div style={{ position: 'relative', overflow: 'hidden', height: '230px' }}>
+                <img
+                  src={`/${item.src}`}
+                  alt={item.title}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+                <div className="gallery-overlay">
+                  <span className="gallery-zoom-icon">🔍</span>
+                  <span className="gallery-view-text">Agrandir</span>
+                </div>
+              </div>
+              <div style={{ padding: '1rem 1.15rem', textAlign: 'left' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--secondary-hover)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  {item.category}
+                </span>
+                <h3 style={{ fontSize: '1.05rem', margin: '0.25rem 0 0.4rem', color: 'var(--heading-color)' }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5', margin: 0 }}>
+                  {item.description}
+                </p>
               </div>
             </div>
           ))}
         </div>
-
-        {hasMore && (
-          <div className="gallery-load-more" style={{ textAlign: 'center', marginTop: '3.5rem' }}>
-            <button
-              onClick={handleLoadMore}
-              className="btn btn-outline"
-              style={{ padding: '0.9rem 2.5rem', fontWeight: '600' }}
-            >
-              Charger plus de photos ({allImages.length - visibleCount} restantes)
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Lightbox Modal */}
-      {activeImageIndex !== null && (
+      {activeImageIndex !== null && filteredItems[activeImageIndex] && (
         <div className="lightbox-modal" onClick={closeLightbox}>
           <button
             className="lightbox-close"
@@ -232,11 +206,16 @@ function Gallery() {
 
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
             <img
-              src={`/${allImages[activeImageIndex]}`}
-              alt={`Photo chantier ${activeImageIndex + 1}`}
+              src={`/${filteredItems[activeImageIndex].src}`}
+              alt={filteredItems[activeImageIndex].title}
             />
-            <div className="lightbox-counter">
-              Photo {activeImageIndex + 1} / {allImages.length}
+            <div className="lightbox-counter" style={{ padding: '0.75rem 1.25rem', textAlign: 'center' }}>
+              <div style={{ fontWeight: '700', fontSize: '1rem', marginBottom: '0.2rem' }}>
+                {filteredItems[activeImageIndex].title}
+              </div>
+              <div style={{ fontSize: '0.85rem', opacity: 0.9 }}>
+                {filteredItems[activeImageIndex].description} ({activeImageIndex + 1} / {filteredItems.length})
+              </div>
             </div>
           </div>
 
